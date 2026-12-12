@@ -8,12 +8,15 @@ exercises: 2
 
 - How does a basic HPC cluster work?
 - What does an HPC cluster look like?
+- What different types of HPC "workload" exist?
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::: objectives
 
 - List the components of a basic HPC system.
+
+- Understand the different types of parallel computation that HPC platforms can handle.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -28,38 +31,317 @@ doing computation efficiently - tghtly coupled vs embarassingly parallel (most A
 -->
 
 ## HPC clusters 101
-Now that we have a better idea of how HPC can be deployed to answer questions in different scientific fields, let's take a closer look at the software and hardware that make up a cluster.
+Now that we have a better idea of how HPC can be deployed to answer questions
+in different scientific fields, let's take a closer look at the hardware and
+software and that make up a High Performance Computing cluster. 
 
-The previous episode already established that HPC clusters are made up of computers, called nodes, which are connected through a network, typically a high-speed one.
-Let's now dig into the different components of an HPC cluster and see how they work together.
+The previous episode already established that HPC clusters are made up of
+multiple computers, called nodes, which are all connected together through a
+network, typically a high-speed one.
 
-HPC clusters will generally require the following basic components:
+Let's now dig into the different components of an HPC cluster and see how they
+work together.
 
-- interactive (or login) nodes, used to access the cluster
-- compute nodes, used to run jobs
-- storage, where data are stored
-- a switch, which connects the login, compute, and storage nodes allowing them to act as a seamless unit. These are usually InfiniBand or other high-speed Ethernet to meet the low-latency, high-bandwidth requirements of HPC clusters.
-- cables connecting the different nodes
+::::::::::::::::::::::::::::::::::::: callout
 
-Let's see how some of these components look like in our own mini HPC cluster:
+## Why knowing the basics of HPC infrastructure is important
 
-![Anatomy of our mini HPC cluster.](files/cluster-infographic-small.png)
+HPC platforms are now often very large. They can consume lots of power, require
+specialist cooling infrastructure and be extremely heavy, meaning they need to
+be housed in buildings designed specifically to support hosting HPC hardware
+(such buildings are generally known as data centres). While many universities
+and research organisations have traditionally housed their computing
+infrastrcture on-site, this is increasingly uncommon, with resources now often
+hosted in remote data centres that are physically located some way away,
+potentially even in a different country.
+
+This means that many people never actually see the HPC resources they are
+using. They interact with these resources through a terminal window on their
+laptop or desktop - exactly the same terminal window they might use to interact
+locally with their laptop to list files, run commands, etc.
+
+Understanding the resource, what different aspects of its specification mean
+and why it works in a certain way can be rather difficult if you have no idea
+of what such a platform looks like, what different parts it's made of and how
+it's connected together.
+
+We therefore believe that having some idea of the parts that make up an HPC
+system, what they do and how they're connected is important to be able to
+understand challenges that you (or the user(s) you're supporting) may face when
+running code on HPC infrastructure.
+
+::::::::::::::::::::::::::::::::::::::::::::::::
+
+HPC clusters will generally consist of at least the following basic components:
+
+- **Computers** (servers that are assigned different functions with in the cluster)
+    - interactive (or login) nodes, the computer(s) that end users connect to
+      in order to access and use the cluster
+    - compute nodes, used to run computational tasks (known as _jobs_)<br/><br/>
+
+- **Storage** (multiple disks where user data and software are stored - this
+  storage may itself be embedded within other computers)
+
+- One or more **network switches** - devices that connect all the computers in the
+  cluster (e.g. the login, compute, and storage nodes) together via cable,
+  allowing them to communicate and act as a seamless unit.
+    - There are many different types of networking that may be used in
+      clusters, it's not uncommon for multiple network hardware to be used for
+      different tasks
+        - Ethernet - this is a version of the same type of networking used in
+          your home WiFi or wired network, although higher performance variants
+          that can transfer more data in a given time period are generally
+          used.
+        - InfiniBand or other specialist "low-latency" networking, used for
+          certain types of computations that require a lot of communication
+          between nodes (more on this below).<br/><br/>
+
+- **Power Distribution Units (PDUs)** - units that take power from the mains
+  and split this out into many sockets that a number of computers can connect
+  into. These units may also offer remote management, e.g. so someone located
+  elsewhere can remotely turn power sockets on and off.
+
+- **Cables** connecting networking, power and potentially other services to
+  each computer.
+
+- **Compute racks** - tall, metal, cupboard-like units built to specific,
+  standard dimensions into which multiple servers can be placed.
+
+Since we can't bring an actual full-size HPC system to show you as part of this
+course, we instead have our mini HPC cluster to give you at least some idea of
+what the different elements of an HPC system look like, how they're structured
+and how they communicate with each other.
+
+
+Let's see what some of these components look like in our own mini HPC cluster:
+
+![Diagram: Anatomy of our mini HPC cluster.](files/cluster-infographic-small.png)
+
+We'll now look at the parts of the cluster in a little more detail.
+
+#### Casing
+
+The mini HPC cluster is housed in a case that meets the specifications of a
+standard data centre rack. These racks are known as 19-inch racks (the width of
+the devices that fit into it).
+
+Racks can come in different heights but the
+most common is between 42 and 45 "U" where "U" is unit. This standard unit
+height is the basic measurement of the smallest device that would normally be
+installed in a rack. Servers are often described as "1U" or "2U" servers, which
+simply means the unit height they consume when installed into a data centre
+rack. So, a 42U rack can, in theory, house 42 1U servers, 21 2U servers, etc.
+In reality, you'd probably want to installed some other devices into the rack
+such as one or more network switches or power hardware and these devices may
+each consume one or more units of space.
+
+Our mini HPC cluster is stored in a 10U case. Therefore, if you can imagine 4
+of these units stacked on top of each other, that gives you an idea of the size
+of a single data-centre rack. The image below shows an example of such racks in
+a data centre environemnt.
+
+
+<img src="files/dc-racks.jpg" style="max-width: 60%" />
+
+<small style="margin-left: 20%"><small>Photo by <a href="https://unsplash.com/@ismailenesayhan?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">İsmail Enes Ayhan</a> on <a href="https://unsplash.com/photos/server-room-aisle-with-metal-equipment-racks-lVZjvw-u9V8?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Unsplash</a></small></small>
+
+
+#### Compute / interactive / storage nodes
+
+The mini HPC cluster consists of a total of 36 "nodes". Each of these nodes is
+a "Raspberry Pi 5" computer - a small,
+low-cost, low-power "single board" computer. The Raspbery Pi was first launched
+in 2012 as very low-cost, simple, small, computer that aimed to help make
+computing and computing skills more accessible and to raise levels of basic
+computing knowledge. Several iterations have followed, generating widespread
+interest for a large range of computing use cases. The latest Raspberry Pi at
+the time of writing, the Raspberry Pi 5, is still relatively low-cost and
+follows the same design as the original Pi. However, it is quite a powerful
+device capable of running a range of operating systems and software and
+comfortably undertaking modest computing tasks or being used as the basis for a
+low cost "desktop" PC with the addition of a monitor, keyboard and mouse. Over
+the years a range of different additional Rapsberry Pi devices of different
+sizes and with different connectivity options have been launched.
+
+A single Raspberry Pi 5 board from our cluster is shown in the "_Anatomy of our
+mini HPC cluster_" image.
+
+Of our 36 nodes, 32 are dedicated compute nodes, that
+means that they are focused on undertaking processing for tasks submitted to
+the cluster by users. Users don't generally interact with (or have access to)
+these compute nodes themselves.
+
+One node is our interactive or login node (also sometimes called the "head
+node"). This is the computer that end users of the cluster can log in to if
+they want to run tasks on the cluster. Users set up and run their task (known
+as a job) via this node. They submit this job to a "job scheduler". This job
+scheduler handles the process of running the user's job on one or more of the
+thirty-two compute nodes. (more on job schedulers in a little while)
+
+Finally, the remaining three cluster nodes form a small storage "array". Each
+of these nodes has a disk attached to it and the three nodes with their
+corresponding three disks work together to provide a pool of disk storage place
+for cluster jobs and related user data.
+
+Note that Raspberry Pi nodes are, physically, very small and so putting a
+single Raspberry Pi node into a 1U high slot in a rack and consuming the full
+19-inch width of this slot is a very inefficient use of space. In a real data
+centre environemnt, it's likely that each 1U or 2U block of space in a rack
+will be taken up by a single server (which may potentially have multiple CPUs,
+GPUs and disks within it). In the case of our system, we use special 1U
+Raspberry Pi rack mount units that each take 4 Raspberry Pi nodes. As a result,
+each 1U "slot" in our rack case houses 4 Raspberry Pi nodes.
+
+#### Storage
+
+A key aspect of the cluster design is that our compute nodes do not have any
+onboard disk storage. The version of the Raspberry Pi that we are using has 8GB
+of onboard memory - that's working memory for running the operating system and
+applications that you run. This RAM (Random Access Memory) is different to
+persistent disk storage in that it is what is called volatile memory - when you
+turn of the node, all data in this memory is lost! Raspberry Pis therefore
+need either an SD memory card to be placed into their memory card slot, or to
+have some form of disk storage attached via one the various expansion ports
+that are provided. An alternative option is that the network connection to the
+computer can be used to load an operating system and other required software
+into memory when the computer is powered on. This last option is what is used
+for our compute nodes in our cluster.
+
+For our interactive node, a 2TB, high-speed, NVMe solid state disk is attached
+and has the Raspberry Pi "Raspbian" Linux operating system installed.
+
+Our small, 3-node, storage array is not currently actively in use on the cluster but
+this has the capability to provide an additional 8TB of high-speed storage if required.
+
+With the current set up, the user storage on the login node is made available
+to compute nodes across the network using a system called NFS (Network File
+System). This ensures that when a user has something in their home folder on
+the login node, that data is also accessible to any of the compute nodes.
+Compute nodes will need access to this data if they are running a job on behalf
+of the user.
+
+#### Network switch
+
+At the core of the cluster is a data-centre-grade network switch. This switch
+fills a 1U high "slot" in our case. It provides 48 network ports which allows
+up to 48 compute nodes to be connected. It also provides additional "uplink"
+ports which would be used in a data centre environemnt to connect the switch to
+the rest of the network.
+
+Our switch is representative of the sort of switch that would be used in
+large-scale data centre environments, including HPC clusters or other servers.
+In a data centre, where many of these switches are likely to be deployed to
+connect large numbers of computers together, administrators make use of the
+remote management functionality of such switches which lets network
+administrators configure and manage a switch and identify faults or investigate
+error messages remotely.
+
+Standard network "patch cables" are used to link each Raspberry Pi node to the
+switch. The cables carry data from the node to the switch enabling all the
+nodes to communicate with each other.
+
+Another important feature of our switch, which is less likely to be used with a
+regular HPC cluster, is "Power-over-Ethernet" (PoE). This is a network
+specification that allows a switch with PoE support to provide not just data to
+devices that are connected via network patch cables, but also to provide power
+to devices over the same cable. Raspberry Pis offer support for
+Power-over-Ethernet with the addition of an extra PoE board connected to the
+Raspberry Pi. This means that we can also power our Raspberry Pis from the
+switch too. This saves having to run a separate power cable to each Rasbperry
+Pi and to have a power distribution board that can provide power to 36 separate
+nodes!
+
+In a real cluster, the amount of power that a network switch can offer via PoE
+is nowhere near enough to power a real server and so each node in the cluster
+will have both separate network and mains power connections.
+
+#### Power Distribution Unit
+
+Also in our mini HPC cluster case is a "Power Distribution Unit" or PDU. This
+device is similar to the multiway extension plugs you may use at your home or
+office to connect multiple devices to a single mains socket. However, in the
+case of a data centre rack, PDUs are designed to fit in the standard 19-inch
+rack format. Our PDU is a 1U height unit. It has an incoming mains power
+connection and then 8 outputs (using special "IEC" mains connectors rather than
+standard plugs) into which devices can be connected. Our switch has two power
+supplies, each with a separate mains input so we connect both these connections
+to our PDU. In a real-world cluster deployment, redundancy is important so both
+connections into a dual power-supply switch or compute node will normally be
+connected to separate mains connections on different circuits such that if one
+fails, the unit is still receiving one active power input.
+
+#### Cooling
+
+The final item we'll consider here is cooling. Computers, especially
+high-performance servers, generate _a lot_ of heat. This heat has to be removed
+from the casing and rack. Our system is air-cooled system meaning it relies on
+fans to remove heat that has been channelled away from the computer chips on
+the nodes using heatsinks. Modern large-scale data centre deployments are now
+increasingly moving to water cooled setups where water is pumped round a system
+of pipes that connect to the various heatsinks within a computer system,
+removing the heat. Hot water then passes through a heat exchanger to remove the
+heat from the water so it can pass round the system again (this is known as a
+closed-loop cooling system - there are other types of liquid cooling system
+that may be used).
+
+Data centres, particularly those hosting air-cooled systems tend to be very
+noisy, partly as a result of all the fans running on the computer systems to
+remove heat.
+
+In our cluster, each node has a small cooling fan on the node itself, and then
+a large 3U unit at the rear of the case housing three powerful fans helps to
+suck cooler, ambient air from the room through the casing and the compute nodes
+to remove hot air from the casing.
 
 <!--
 explain PoE HATs/CPU/RAM and perhaps how the power distribution unit fits in
 -->
 
-The components listed until now are all hardware.
-A very important piece of software when working on an HPC cluster is the _job scheduler_.
-A job scheduler is essential because the resources of an HPC cluster are finite and the demand on those resources is usually very high.
-When submitting a job, users have to specify how many resources (RAM and CPUs or GPUs) they require and how long they expect their job to take.
-The scheduler uses this information to prioritise jobs and make as efficient use of the resources as possible.
-One of the most commonly used job schedulers is Slurm.
+## System software
+
+The aspects of the cluster detailed so far are all hardware. However, as with
+all computer systems, the software that runs on this hardware represents a very
+important part of providing a usable system!
+
+Our cluster runs Linux. Linux is a community-developed and maintained open
+source operating system. There are many different "flavours" or distributions
+of Linux. These include commercial, paid-for, variants that offer things like
+support and other benefits that are designed for enterprise customers. However,
+a large number of Linux distributions are freely available. The default Linux
+distribution for the Raspberry Pi is their own "Raspbian" distribution which is
+based on the widely used, free, Debian Linux. We run Raspbian as the main
+operating system on our cluster nodes.
+
+As highighted above, a very important piece of software when working on an HPC
+cluster is the _job scheduler_.
+
+A job scheduler is essential because a cluster is generally a shared resource
+that has a finite set of hardware and the demand on this hardware can be
+susbtantial with multiple users often wanting to run jobs concurrently. HPC
+clusters are also, by nature, servicing users who want to do large scale
+computations and in some cases, such computations may run for hours, days or
+even weeks. Users won't know exactly when resources are available so they can
+submit their job to a queue and the job scheduler manages the process of
+running jobs on the available resources as soon as the required resources are
+available.
+
+When submitting a job to a cluster, users have to specify what resources (e.g.
+system memory (RAM) required, how many nodes and CPUs or GPUs) they require and
+how long they expect their job to take.
+
+The scheduler uses this information to prioritise jobs and make the most
+possible use of the available resources.
+
+There are a numebr of different schedulers but one of the most commonly used
+job schedulers within the research community is
+"[Slurm](https://slurm.schedmd.com)" (Simple Linux Utility for Resource
+Management). 
+
 There will be more information on Slurm in the following episode.
 
 <!-- add more information on filesystems and memory -->
 
-## Different types of HPC
+## Different types of HPC workload
 
 <!--material on HPC types: https://www.hpc-carpentry.org/hpc-python/06-parallel/index.html, https://train.rse.ox.ac.uk/material/HPCu/high_performance_computing/hpc_parallel_intro/01_introduction -->
 
