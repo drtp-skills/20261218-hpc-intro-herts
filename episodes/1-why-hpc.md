@@ -324,13 +324,13 @@ Add to that changes and inconsistencies in spelling and the use of characters wh
 `DeezyMatch` uses different types of deep neural networks, the hyperparameters of which can be configured without the code needing to be modified.
 It also does not require a model to be trained from scratch, but rather fine-tunes a pre-trained model; this is really useful in cases where only limited training examples are available.
 A test case presented for `DeezyMatch` is its ability to correctly identify place names.
-In this case, HPC was used to preprocess the data and train the models (28 GPU or 54 CPU minutes) and then to generate and combine the candidate vectors, meaning the places likely referred to in the text (39 GPU or 204 CPU minutes).
+In this case, HPC was used to pre-process the data and train the models (28 GPU or 54 CPU minutes) and then to generate and combine the candidate vectors, meaning the places likely referred to in the text (39 GPU or 204 CPU minutes).
 
 *Neural language models for 19th century English*
 
 Living with Machines also released four types of neural language models trained on 19th century English.
 The data used for this was 47,685 books published between 1760 and 1900.
-The text of the books was preprocessed, separated into sentences and tokenised into 5.1 billion tokens (essentially words).
+The text of the books was pre-processed, separated into sentences and tokenised into 5.1 billion tokens (essentially words).
 The model used here was the language model BERT (Bidirectional Encoder Representations from Transformers), which was trained on 4 NVIDIA Tesla K80 GPUs in parallel.
 
 BERT was used in a range of tasks, including detecting atypical animacy, i.e. exploring the degree to which people considered machines to be animate.
@@ -374,7 +374,7 @@ developing advanced computer algorithms and tools that can perform tasks that wo
 normally require human intelligence. 
 AI is often used as a general term but it represents a wide range of different
 computational processes, models and networks. These can be broadly grouped in
-to classical Machine Learning approaches and artifical neural networks used in
+to classical Machine Learning approaches and artificial neural networks used in
 Deep Learning (DL).
 
 Going back 5+ years to before the widespread awareness and use of generative

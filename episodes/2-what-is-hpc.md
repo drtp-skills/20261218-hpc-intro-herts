@@ -312,12 +312,12 @@ distribution for the Raspberry Pi is their own "Raspbian" distribution which is
 based on the widely used, free, Debian Linux. We run Raspbian as the main
 operating system on our cluster nodes.
 
-As highighted above, a very important piece of software when working on an HPC
+As highlighted above, a very important piece of software when working on an HPC
 cluster is the _job scheduler_.
 
 A job scheduler is essential because a cluster is generally a shared resource
 that has a finite set of hardware and the demand on this hardware can be
-susbtantial with multiple users often wanting to run jobs concurrently. HPC
+substantial with multiple users often wanting to run jobs concurrently. HPC
 clusters are also, by nature, servicing users who want to do large scale
 computations and in some cases, such computations may run for hours, days or
 even weeks. Users won't know exactly when resources are available so they can
@@ -332,7 +332,7 @@ how long they expect their job to take.
 The scheduler uses this information to prioritise jobs and make the most
 possible use of the available resources.
 
-There are a numebr of different schedulers but one of the most commonly used
+There are a number of different schedulers but one of the most commonly used
 job schedulers within the research community is
 "[Slurm](https://slurm.schedmd.com)" (Simple Linux Utility for Resource
 Management). 
@@ -381,14 +381,14 @@ getting smaller and this reduction in size also meant transistors consumed less
 power. This reduction in power usage for a given number of transistors
 contributed to them being able to operate at higher clock frequencies, ultimately meaning that they could
 do more in a given period of time. While the very earliest CPUs had clock
-frequencies in the hundreds of kHz (hunreds of thousands of cycles per second),
+frequencies in the hundreds of kHz (hundreds of thousands of cycles per second),
 which already sounds very impressive, by the early 2000s, CPUs were operating
 with clocks in the GHz, billions of cycles per second!
 
 Increases in clock speed cannot continue indefinitely due to a range of
 increasingly complex technical challenge. As a result, clock speeds began to
 plateau in the mid 2000s. To enable more computing power to be squeezed onto a
-chip, designers begain to include more CPU "cores" on a single chip, meaning
+chip, designers began to include more CPU "cores" on a single chip, meaning
 that a separate set of instructions could be run at the same time by each core
 on the chip.
 
@@ -482,17 +482,17 @@ shared storage or database, akin to walking across the room to write the result
 on a large shared whiteboard!
 
 This, while a very simplified example the avoids some of the complexities of
-real-world parallel computation, provides an example of an "embarassingly
+real-world parallel computation, provides an example of an "embarrassingly
 parallel" task.
 
 This example also provides an example of a concept that is often called
 *High-Throughput Computing* (HTC), which not only runs multiple independent
 jobs in parallel, but does so, in general, on multiple standard computer
-systems that don't necesarilly need to have any specialised hardware in them
+systems that don't necessarily need to have any specialised hardware in them
 (although they may have much larger CPUs and more memory and storage than your
 everyday laptop or desktop to enable them to do more computation).
 
-For large embarassingly parallel tasks, the priority is having a large number
+For large embarrassingly parallel tasks, the priority is having a large number
 of CPUs (or GPUs), with the way that computers are connected to each other
 being less important - this will normally be via a standard wired Ethernet
 connection, very similar to the wired network ports you may have on your home
