@@ -1,7 +1,7 @@
 ---
 title: 'What is HPC?'
 teaching: 40
-exercises: 2
+exercises: 1
 ---
 
 :::::::::::::::::::::::::::::::::::::: questions 
@@ -15,25 +15,14 @@ exercises: 2
 ::::::::::::::::::::::::::::::::::::: objectives
 
 - List the components of a basic HPC system.
-
 - Understand the different types of parallel computation that HPC platforms can handle.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-<!-- 
-The hardware that makes up the cluster. often dedicated to efficiently support different kinds of computing
-all clusters need processors - there are different kinds of processors - traditionally CPUs which are very flexible etc but at a cost i.e. resource (space on the chip etc)
-people looked at accelerators, e.g. GPU traditionally focused on graphics etc.
-data centre GPUs don't even have the parts that would allow you to display stuff on screen
-
-software
-doing computation efficiently - tghtly coupled vs embarassingly parallel (most AI things)
--->
-
 ## HPC clusters 101
 Now that we have a better idea of how HPC can be deployed to answer questions
 in different scientific fields, let's take a closer look at the hardware and
-software and that make up a High-Performance Computing cluster. 
+software that make up a High-Performance Computing cluster. 
 
 The previous episode already established that HPC clusters are made up of
 multiple computers, called nodes, which are all connected together through a
@@ -46,29 +35,16 @@ work together.
 
 ## Why knowing the basics of HPC infrastructure is important
 
-HPC platforms are now often very large. They can consume lots of power, require
-specialist cooling infrastructure and be extremely heavy, meaning they need to
-be housed in buildings designed specifically to support hosting HPC hardware
-(such buildings are generally known as data centres). While many universities
-and research organisations have traditionally housed their computing
-infrastrcture on-site, this is increasingly uncommon, with resources now often
-hosted in remote data centres that are physically located some way away,
-potentially even in a different country.
+HPC platforms are now often very large.
+They can consume lots of power, require specialist cooling infrastructure and be extremely heavy, meaning they need to be housed in buildings designed specifically to support hosting HPC hardware (such buildings are generally known as data centres).
+While many universities and research organisations have traditionally housed their computing infrastructure on-site, this is increasingly uncommon, with resources now often hosted in remote data centres that are physically located some way away, potentially even in a different country.
 
-This means that many people never actually see the HPC resources they are
-using. They interact with these resources through a terminal window on their
-laptop or desktop - exactly the same terminal window they might use to interact
-locally with their laptop to list files, run commands, etc.
+This means that many people never actually see the HPC resources they are using.
+They interact with these resources through a terminal window on their laptop or desktop - exactly the same terminal window they might use to interact locally with their laptop to list files, run commands, etc.
 
-Understanding the resource, what different aspects of its specification mean
-and why it works in a certain way can be rather difficult if you have no idea
-of what such a platform looks like, what different parts it's made of and how
-it's connected together.
+Understanding the resource, what different aspects of its specification mean and why it works in a certain way can be rather difficult if you have no idea of what such a platform looks like, what different parts it's made of and how it's connected together.
 
-We therefore believe that having some idea of the parts that make up an HPC
-system, what they do and how they're connected is important to be able to
-understand challenges that you (or the user(s) you're supporting) may face when
-running code on HPC infrastructure.
+We therefore believe that having some idea of the parts that make up an HPC system, what they do and how they're connected is important to be able to understand challenges that you (or the user(s) you're supporting) may face when running code on HPC infrastructure.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -77,24 +53,17 @@ HPC clusters will generally consist of at least the following basic components:
 - **Computers** (servers that are assigned different functions with in the cluster)
     - interactive (or login) nodes, the computer(s) that end users connect to
       in order to access and use the cluster
-    - compute nodes, used to run computational tasks (known as _jobs_)<br/><br/>
+    - compute nodes, used to run computational tasks (known as _jobs_).<br/><br/>
 
 - **Storage** (multiple disks where user data and software are stored - this
-  storage may itself be embedded within other computers)
+  storage may itself be embedded within other computers).
 
 - One or more **network switches** - devices that connect all the computers in the
   cluster (e.g. the login, compute, and storage nodes) together via cable,
   allowing them to communicate and act as a seamless unit.
-    - There are many different types of networking that may be used in
-      clusters, it's not uncommon for multiple network hardware to be used for
-      different tasks
-        - Ethernet - this is a version of the same type of networking used in
-          your home WiFi or wired network, although higher performance variants
-          that can transfer more data in a given time period are generally
-          used.
-        - InfiniBand or other specialist "low-latency" networking, used for
-          certain types of computations that require a lot of communication
-          between nodes (more on this below).<br/><br/>
+  There are many different types of networking that may be used in clusters and it's not uncommon for multiple network hardware to be used for different tasks
+    - Ethernet - this is a version of the same type of networking used in your home WiFi or wired network, although higher performance variants that can transfer more data in a given time period are generally used.
+    - InfiniBand or other specialist "low-latency" networking, used for certain types of computations that require a lot of communication between nodes (more on this below).<br/><br/>
 
 - **Power Distribution Units (PDUs)** - units that take power from the mains
   and split this out into many sockets that a number of computers can connect
@@ -111,7 +80,6 @@ Since we can't bring an actual full-size HPC system to show you as part of this
 course, we instead have our mini HPC cluster to give you at least some idea of
 what the different elements of an HPC system look like, how they're structured
 and how they communicate with each other.
-
 
 Let's see what some of these components look like in our own mini HPC cluster:
 
@@ -131,40 +99,30 @@ height is the basic measurement of the smallest device that would normally be
 installed in a rack. Servers are often described as "1U" or "2U" servers, which
 simply means the unit height they consume when installed into a data centre
 rack. So, a 42U rack can, in theory, house 42 1U servers, 21 2U servers, etc.
-In reality, you'd probably want to installed some other devices into the rack
-such as one or more network switches or power hardware and these devices may
+In reality, you'd probably want to also install other devices into the rack,
+such as one or more network switches or power hardware; these devices may
 each consume one or more units of space.
 
 Our mini HPC cluster is stored in a 10U case. Therefore, if you can imagine 4
 of these units stacked on top of each other, that gives you an idea of the size
-of a single data-centre rack. The image below shows an example of such racks in
-a data centre environemnt.
-
+of a single data-centre rack.
+The image below shows an example of such racks in a data centre environment.
 
 <img src="files/dc-racks.jpg" style="max-width: 60%" />
 
 <small style="margin-left: 20%"><small>Photo by <a href="https://unsplash.com/@ismailenesayhan?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">İsmail Enes Ayhan</a> on <a href="https://unsplash.com/photos/server-room-aisle-with-metal-equipment-racks-lVZjvw-u9V8?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Unsplash</a></small></small>
 
-
 #### Compute / interactive / storage nodes
 
-The mini HPC cluster consists of a total of 36 "nodes". Each of these nodes is
-a "Raspberry Pi 5" computer - a small,
-low-cost, low-power "single board" computer. The Raspbery Pi was first launched
-in 2012 as very low-cost, simple, small, computer that aimed to help make
-computing and computing skills more accessible and to raise levels of basic
-computing knowledge. Several iterations have followed, generating widespread
-interest for a large range of computing use cases. The latest Raspberry Pi at
-the time of writing, the Raspberry Pi 5, is still relatively low-cost and
-follows the same design as the original Pi. However, it is quite a powerful
-device capable of running a range of operating systems and software and
-comfortably undertaking modest computing tasks or being used as the basis for a
-low cost "desktop" PC with the addition of a monitor, keyboard and mouse. Over
-the years a range of different additional Rapsberry Pi devices of different
-sizes and with different connectivity options have been launched.
+The mini HPC cluster consists of a total of 36 nodes. Each of these nodes is
+a "Raspberry Pi 5" computer - a small, low-cost, low-power "single board" computer.
+The Raspbery Pi was first launched in 2012 as very low-cost, simple, small, computer that aimed to help make computing and computing skills more accessible and to raise levels of basic computing knowledge.
+Several iterations have followed, generating widespread interest for a large range of computing use cases. The latest Raspberry Pi at the time of writing, the Raspberry Pi 5, is still relatively low-cost and follows the same design as the original Pi.
+However, it is quite a powerful device capable of running a range of operating systems and software and
+comfortably undertaking modest computing tasks.
+It can be used as the basis for a low cost desktop PC with the addition of a monitor, keyboard and mouse. Over the years, a range of different additional Rapsberry Pi devices of different sizes and with different connectivity options have been launched.
 
-A single Raspberry Pi 5 board from our cluster is shown in the "_Anatomy of our
-mini HPC cluster_" image.
+A single Raspberry Pi 5 board from our cluster is shown in the "_Anatomy of our mini HPC cluster_" image.
 
 Of our 36 nodes, 32 are dedicated compute nodes, that
 means that they are focused on undertaking processing for tasks submitted to

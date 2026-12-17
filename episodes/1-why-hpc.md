@@ -20,15 +20,7 @@ exercises: 10
 
 ## Introduction
 
-::::::::::::::::::::::::::::::::::::: challenge 
-
-## Icebreaker questions
-
-What Digital Research Infrastructure facilities are you aware of in your institution?
-
-:::::::::::::::::::::::::::::::::
-
-Scientific research is becoming increasingly computational, relying on large datasets and advanced computing power [(Foster, 2011)](https://doi.org/10.7208/9780226038322-002){target="_blank"}.
+Scientific research is becoming increasingly computational, relying on large datasets and advanced computing power [(Foster, 2011)](https://www.degruyterbrill.com/document/doi/10.7208/9780226038322-002/html){target="_blank"}.
 This feels intuitively true, but it has also been verified by studies which have tried to quantify this change:
 One study looking at the size of medical image datasets used for research found that the size of the median dataset in 2018 was up to 10 times larger compared to 2011 ([Kiryati & Landau, 2021](https://doi.org/10.3390/jimaging7080155){target="_blank"}).
 Another study, looking at big data in industry and academia, expects the data that CERN records in a year to increase from 160 petabytes in 2018 to 800 petabytes in 2026, a more than fourfold increase of an already huge amount of data ([Clissa, Lassnig, & Rinaldi, 2023](https://doi.org/10.3389/fdata.2023.1271639){target="_blank"}).
@@ -41,6 +33,15 @@ big data, highly complex models and large amounts of processing power.
 Indeed, the growth in data volumes and increases in calculation complexity
 require _a lot_ of computing power, certainly far more than an individual
 laptop or desktop workstation can provide.
+
+::::::::::::::::::::::::::::::::::::: challenge 
+
+## Icebreaker
+
+What Digital Research Infrastructure facilities are you aware of in your institution?
+
+:::::::::::::::::::::::::::::::::
+
 
 To get around this problem, researchers may turn to High-Performance Computing
 (HPC) which refers to the use of powerful computers, often alongside specialist programming
@@ -409,6 +410,8 @@ As such, AI and HPC are in a symbiotic relationship, where AI methods require HP
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
+## References
+- Foster, I. (2011). How Computation Changes Research. In T. Bartscherer & R. Coover (Ed.), Switching Codes: Thinking Through Digital Technology in the Humanities and the Arts (pp. 15-37). Chicago: University of Chicago Press. Accessed on 17 December 2026 on link https://www.degruyterbrill.com/document/doi/10.7208/9780226038322-002/html
 
 ::::::::::::::::::::::::::::::::::::: keypoints 
 
